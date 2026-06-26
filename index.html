@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>SHE BLOOMS · Bloom Mirror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ambient falling petals -->
+<div id="petals" aria-hidden="true"></div>
+<!-- result petal burst -->
+<div id="burst" aria-hidden="true"></div>
+
+<main class="stage">
+
+  <!-- brand bar -->
+  <header class="brandbar">
+    <div class="wordmark"><span class="she">SHE</span><span class="bloom">BLOOMS</span></div>
+    <div class="eand" aria-label="etisalat by e&amp;">
+      <span class="amp">e&amp;</span><span class="sub">etisalat by e&amp;</span>
+    </div>
+  </header>
+
+  <!-- LOADING -->
+  <section id="screen-loading" class="screen active">
+    <div class="loader-bloom"></div>
+    <p class="loading-text">Preparing your bloom mirror…</p>
+  </section>
+
+  <!-- ATTRACT -->
+  <section id="screen-attract" class="screen">
+    <div class="attract-inner">
+      <p class="kicker">POWER · PURPOSE · PRESENCE</p>
+      <h1 class="hero">Which flower<br><em>are you?</em></h1>
+      <p class="hero-sub">Step up to the mirror and let your face reveal the bloom that matches your spirit — one of twelve.</p>
+      <button id="begin-btn" class="btn primary">Begin <span class="arrow">→</span></button>
+      <p class="tagline">you bloom where others stop</p>
+    </div>
+  </section>
+
+  <!-- CAMERA -->
+  <section id="screen-camera" class="screen">
+    <div class="cam-wrap">
+      <div class="cam-frame">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="scan-fx" class="scan-fx"><span class="scan-line"></span></div>
+        <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
+        <div class="cam-corner bl"></div><div class="cam-corner br"></div>
+      </div>
+      <p id="cam-hint" class="cam-hint" aria-live="polite">Look into the mirror…</p>
+      <div class="cam-actions">
+        <button id="reveal-btn" class="btn primary" disabled>Reveal my flower</button>
+        <button id="home-btn" class="btn ghost">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" class="screen">
+    <div class="result-grid">
+      <div class="result-left">
+        <div id="result-flower" class="result-flower"></div>
+        <div id="result-match" class="result-match">—</div>
+      </div>
+      <div class="result-right">
+        <p id="result-arch" class="result-arch">The Icon</p>
+        <h2 id="result-name" class="result-name">Rose</h2>
+        <p id="result-vibe" class="result-vibe"></p>
+        <div id="result-traits" class="result-traits"></div>
+        <p id="result-why" class="result-why"></p>
+        <div id="result-axes" class="result-axes"></div>
+        <div class="others-wrap">
+          <p class="others-label">You also bloom like…</p>
+          <div id="result-others" class="result-others"></div>
+        </div>
+        <div class="result-actions">
+          <button id="again-btn" class="btn primary">Scan again</button>
+          <button id="home-btn-2" class="btn ghost">Done</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERROR -->
+  <section id="screen-error" class="screen">
+    <div class="attract-inner">
+      <h1 class="hero small">A little wilt…</h1>
+      <p id="error-msg" class="hero-sub" role="alert" aria-live="assertive"></p>
+      <button id="retry-btn" class="btn primary">Try again</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footnote">SHE BLOOMS · Bloom Mirror — an interactive experience · facial features are analysed on-device and never stored</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
